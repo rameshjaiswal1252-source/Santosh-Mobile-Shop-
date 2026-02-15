@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Santosh Mobile Shop – Admin Version</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Segoe UI,sans-serif;background:#f1f5f9;}
+.header{
+  background:linear-gradient(135deg,#1e40af,#1e3a8a);
+  color:white;text-align:center;
+  padding:35px 20px 70px;
+  border-bottom-left-radius:40px;
+  border-bottom-right-radius:40px;
+}
+.btn{padding:12px 18px;border:none;border-radius:25px;margin:5px;font-size:15px;cursor:pointer;}
+.whatsapp{background:#25D366;color:white;}
+.call{background:white;color:#1e40af;}
+.pay{background:#16a34a;color:white;}
+.admin{background:#ef4444;color:white;}
+
+.section{
+  background:white;margin:15px;padding:20px;
+  border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.edit{float:right;cursor:pointer;color:#2563eb;font-size:14px;}
+textarea{width:100%;min-height:80px;padding:10px;border-radius:8px;border:1px solid #ddd;}
+.save{background:#1e40af;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;}
+.footer{text-align:center;padding:15px;color:#666;}
+</style>
+
+<script>
+const PASSWORD = "125290";
+
+function adminLogin(){
+  let pass = prompt("Enter Admin Password");
+  if(pass === PASSWORD){
+    document.querySelectorAll(".edit").forEach(e=>e.style.display="inline");
+    alert("Admin Mode ON");
+  }else{
+    alert("Wrong Password");
+  }
+}
+
+function editSection(id){
+  let el = document.getElementById(id);
+  let text = el.innerText;
+  el.innerHTML = `
+    <textarea id="t_${id}">${text}</textarea>
+    <button class="save" onclick="saveSection('${id}')">Save</button>
+  `;
+}
+
+function saveSection(id){
+  let val = document.getElementById("t_"+id).value;
+  localStorage.setItem(id,val);
+  document.getElementById(id).innerText = val;
+}
+
+function loadData(){
+  ["services","address","reviews"].forEach(id=>{
+    let data = localStorage.getItem(id);
+    if(data) document.getElementById(id).innerText = data;
+  });
+}
+</script>
+</head>
+
+<body onload="loadData()">
+
+<div class="header">
+  <h1>Santosh Mobile Shop</h1>
+  <p>Kauwapur – Trusted Mobile Repair</p>
+
+  <button class="btn whatsapp" onclick="window.location.href='https://wa.me/918141303556'">WhatsApp</button>
+  <button class="btn call" onclick="window.location.href='tel:8141303556'">Call</button>
+  <button class="btn pay" onclick="window.location.href='upi://pay?pa=8141303556@axl&pn=SantoshMobileShop&cu=INR'">Pay</button>
+  <button class="btn admin" onclick="adminLogin()">Admin Edit</button>
+</div>
+
+<div class="section">
+  <h2>🔧 Our Services <span class="edit" style="display:none" onclick="editSection('services')">✏️ Edit</span></h2>
+  <div id="services">
+Mobile Repair (Screen, Battery, Software)
+New Phone Booking
+Wedding Card Printing
+  </div>
+</div>
+
+<div class="section">
+  <h2>⭐ Reviews <span class="edit" style="display:none" onclick="editSection('reviews')">✏️ Edit</span></h2>
+  <div id="reviews">
+Best service in Kauwapur ⭐⭐⭐⭐⭐
+Fast and honest shop ⭐⭐⭐⭐⭐
+  </div>
+</div>
+
+<div class="section">
+  <h2>📍 Address <span class="edit" style="display:none" onclick="editSection('address')">✏️ Edit</span></h2>
+  <div id="address">
+Kauwapur Bazar, Block ke Samne, 271205
+  </div>
+</div>
+
+<div class="footer">
+© 2026 Santosh Mobile Shop Kauwapur
+</div>
+
+</body>
+</html>
